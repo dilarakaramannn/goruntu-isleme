@@ -123,14 +123,20 @@ def sinematiklik(yol):
     return sinematiklik_img(img)
 
 
-def sinematiklik_img(img):
-    p = {}
-    p["en_boy"], _ = en_boy_puani(img)
-    # Siyah bantlari kes, diger olcumler sadece goruntunun kendisinde yapilsin
+def siyah_bant_kes(img):
+    """Ust/alt siyah bantlari (letterbox) kesip sadece goruntunun kendisini dondurur."""
     satir_ort = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).mean(axis=1)
     dolu = np.where(satir_ort > 15)[0]
     if len(dolu) > 10:
         img = img[dolu[0]:dolu[-1] + 1]
+    return img
+
+
+def sinematiklik_img(img):
+    p = {}
+    p["en_boy"], _ = en_boy_puani(img)
+    # Siyah bantlari kes, diger olcumler sadece goruntunun kendisinde yapilsin
+    img = siyah_bant_kes(img)
     p["alan_derinligi"], _ = alan_derinligi_puani(img)
     p["isik"], _ = isik_puani(img)
     p["renk"], _ = renk_puani(img)
