@@ -87,6 +87,54 @@ h1,h2,h3 {color:#edf3ff!important;letter-spacing:-.04em}
 .palette-share {font-size:.7rem;font-weight:400;color:#a8c5e8}
 .palette-rgb {font:.65rem ui-monospace,monospace;color:#99b1cf;margin-top:5px}
 @media(max-width:640px){.palette-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.palette-chip{height:40px}}
+
+/* Telefon ve küçük tablet görünümü. Masaüstü yerleşimini korur. */
+@media(max-width:768px){
+  .block-container{padding:1.25rem max(12px,env(safe-area-inset-right)) calc(1.5rem + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important;min-width:0}
+  .site-nav{padding:0 2px 16px;font-size:.6rem;letter-spacing:.08em}.nav-status{display:none}.nav-brand{gap:9px}.brand-mark{width:25px;height:25px}
+  .st-key-stage{padding:0 16px!important;border-radius:20px;box-shadow:0 14px 40px #0003}
+  .st-key-stage [data-testid="stHorizontalBlock"]{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  .st-key-stage [data-testid="stColumn"]{min-width:0!important;max-width:100%!important}
+  .st-key-stage [data-testid="stElementContainer"]:has(.stage-spacer){display:none!important}
+  .stage-spacer{display:none!important;height:0!important;min-height:0!important}
+  .st-key-stage::before{background-position:68% top;opacity:.45}
+  .cinema-scene{min-height:205px;padding:18px 2px 8px;animation:none}
+  .scene-kicker{font-size:.55rem;letter-spacing:.16em;margin-bottom:12px}
+  .cinema-scene h1{font-size:clamp(2.7rem,12vw,3.65rem)!important;line-height:1!important;padding-bottom:10px;max-width:100%;overflow-wrap:normal}
+  .scene-copy{font-size:.85rem;line-height:1.45;margin:0!important}.scene-foot{margin-top:14px;gap:12px;font-size:.56rem}
+  .scene-foot span+span{padding-left:12px}
+  .dust i,.light-bars i{animation:none}.dust i{opacity:.2}
+  .st-key-stage .st-key-upload-panel{top:0!important;min-height:0!important;padding:16px!important;border-radius:16px;margin:0 0 16px!important}
+  .upload-eyebrow{font-size:.56rem;letter-spacing:.12em;margin-bottom:5px}
+  .st-key-upload-panel h3{font-size:1.35rem!important;line-height:1.2!important}
+  .st-key-upload-panel [data-testid="stCaptionContainer"]{font-size:.8rem;line-height:1.4}
+  .st-key-upload-panel [data-testid="stFileUploaderDropzone"]{display:flex;flex-direction:column;align-items:stretch;min-height:115px;padding:12px;gap:8px}
+  .st-key-upload-panel [data-testid="stFileUploaderDropzone"] button{width:100%;min-height:44px}
+  .st-key-upload-panel [data-testid="stFileUploader"]{min-width:0;max-width:100%}
+  .st-key-upload-panel button,[role="dialog"] button{min-height:44px}
+  .st-key-upload-panel input,[role="dialog"] input{font-size:16px!important}
+  .feature-grid{grid-template-columns:1fr;gap:10px;margin-top:16px}
+  .feature{padding:16px;display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:12px;align-items:center;animation:none}
+  .feature:hover{transform:none}.feature-icon{grid-row:1/3;margin:0}.feature h4{font-size:.9rem;margin-bottom:4px}.feature p{font-size:.78rem;line-height:1.45}
+  .quiet-footer{font-size:.58rem;line-height:1.6;letter-spacing:.03em;margin-top:16px}
+  [role="dialog"]{width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important;margin:8px!important;border-radius:16px!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  [role="dialog"] [data-testid="stVerticalBlock"]{gap:.65rem}
+  .st-key-result-summary [data-testid="stHorizontalBlock"]{display:flex!important;flex-direction:column-reverse;gap:12px!important}
+  .st-key-result-summary [data-testid="stColumn"]{width:100%!important;min-width:0!important;flex:none!important}
+  .st-key-result-summary [data-testid="stMarkdownContainer"] p{font-size:.86rem;line-height:1.45}
+  [role="dialog"] [data-testid="stMetric"]{padding:9px 12px}
+  [role="dialog"] [data-testid="stMetricValue"]{font-size:1.6rem!important}
+  [role="dialog"] [data-testid="stImage"]{max-width:100%}
+  [role="dialog"] [data-testid="stImage"] img{max-width:100%!important;height:auto!important}
+  .palette-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.palette-chip{height:40px}.palette-detail{padding:8px}
+  .palette-hex{font-size:.72rem;gap:4px}.palette-share{font-size:.64rem}.palette-rgb{font-size:.61rem;overflow-wrap:anywhere}
+  .palette-strip{height:20px;margin-bottom:10px}
+  .st-key-sonuc_kapat{position:sticky;bottom:0;z-index:3;background:#0d1829;padding-top:8px}
+}
+@media(max-width:360px){
+  .st-key-stage{padding:0 12px!important}.st-key-stage .st-key-upload-panel{padding:12px!important}
+  .cinema-scene h1{font-size:2.65rem!important}.palette-hex{font-size:.67rem}.palette-share{font-size:.6rem}
+}
 </style>""", unsafe_allow_html=True)
 
 def f_laplacian(img):
@@ -214,19 +262,20 @@ def kartelayi_goster(palet):
 
 @st.dialog("Karenin analizi", width="large", dismissible=False)
 def sonuc_penceresi(img, skor, puanlar, veri):
-    sol, sag = st.columns([1, 1.15], gap="large")
-    with sol:
-        st.subheader("Bu kare bize ne söylüyor?")
-        st.write("Genel puan; kadraj, keskinlik, ışık, renk, vinyet ve kompozisyon ölçümlerinin ağırlıklı toplamıdır.")
-        en_yuksek = max(puanlar, key=puanlar.get)
-        en_dusuk = min(puanlar, key=puanlar.get)
-        st.caption(f"En yüksek ölçüt: {ISIMLER[en_yuksek]} · {puanlar[en_yuksek]*100:.0f}/100")
-        st.caption(f"En düşük ölçüt: {ISIMLER[en_dusuk]} · {puanlar[en_dusuk]*100:.0f}/100")
-        st.caption("Klasik görüntü işleme ile hesaplanır; bir sinematiklik olasılığı değildir.")
-    with sag:
-        st.metric("Genel puan", f"{skor:.1f} / 100")
-        st.image(kucuk_goruntu(img, 390, 165), channels="BGR", width="content")
-        st.caption("Orijinal fotoğraf")
+    with st.container(key="result-summary"):
+        sol, sag = st.columns([1, 1.15], gap="large")
+        with sol:
+            st.subheader("Bu kare bize ne söylüyor?")
+            st.write("Genel puan; kadraj, keskinlik, ışık, renk, vinyet ve kompozisyon ölçümlerinin ağırlıklı toplamıdır.")
+            en_yuksek = max(puanlar, key=puanlar.get)
+            en_dusuk = min(puanlar, key=puanlar.get)
+            st.caption(f"En yüksek ölçüt: {ISIMLER[en_yuksek]} · {puanlar[en_yuksek]*100:.0f}/100")
+            st.caption(f"En düşük ölçüt: {ISIMLER[en_dusuk]} · {puanlar[en_dusuk]*100:.0f}/100")
+            st.caption("Klasik görüntü işleme ile hesaplanır; bir sinematiklik olasılığı değildir.")
+        with sag:
+            st.metric("Genel puan", f"{skor:.1f} / 100")
+            st.image(kucuk_goruntu(img, 390, 165), channels="BGR", width="content")
+            st.caption("Orijinal fotoğraf")
     st.divider()
     secim = st.selectbox("Yakından incele", list(HARITALAR), key="pencere_analiz")
     if secim == "Renk paleti":
@@ -250,7 +299,7 @@ def sonuc_penceresi(img, skor, puanlar, veri):
             st.image(kucuk_goruntu(cikti, 390, 165), channels="BGR", width="content")
     with st.expander("Altı ölçütün puanları"):
         st.dataframe([{"Ölçüt":isim, "Puan / 100":round(puanlar[k]*100,1), "Ağırlık (%)":int(s.AGIRLIK[k]*100), "Katkı":round(puanlar[k]*s.AGIRLIK[k]*100,1)} for k,isim in ISIMLER.items()], hide_index=True, width="stretch")
-    if st.button("Kapat", key="sonuc_kapat"):
+    if st.button("Kapat", key="sonuc_kapat", width="stretch"):
         sonucu_kapat()
         st.rerun()
 
@@ -268,7 +317,7 @@ with st.container(key="stage"):
 <div class="scene-foot"><span>RENK</span><span>IŞIK</span><span>KOMPOZİSYON</span></div>
 </section>''', unsafe_allow_html=True)
     with yukleme:
-        st.markdown('<div style="height:56px;min-height:56px" aria-hidden="true"></div>', unsafe_allow_html=True)
+        st.markdown('<div class="stage-spacer" style="height:56px;min-height:56px" aria-hidden="true"></div>', unsafe_allow_html=True)
         with st.container(border=True, key="upload-panel"):
             st.markdown('<div class="upload-eyebrow">SENİN KAREN, SENİN BAKIŞIN</div>', unsafe_allow_html=True)
             st.subheader("Bir fotoğrafla başla.")
@@ -281,7 +330,7 @@ with st.container(key="stage"):
                             "Telefon fotoğrafı": ROOT / "veri/telefon/IMG_0815.jpg"}
                 secilen = st.selectbox("Örnek görüntü", list(ornekler), label_visibility="collapsed")
                 st.button("Örneği analiz et →", on_click=ornek_sec, args=(ornekler[secilen],), use_container_width=True)
-        st.markdown('<div style="height:56px;min-height:56px" aria-hidden="true"></div>', unsafe_allow_html=True)
+        st.markdown('<div class="stage-spacer" style="height:56px;min-height:56px" aria-hidden="true"></div>', unsafe_allow_html=True)
 
 st.markdown('''<div class="feature-grid">
 <article class="feature"><div class="feature-icon swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><h4>Her karenin bir paleti var.</h4><p>Baskın tonları, renk kodlarını ve dağılımlarını keşfet.</p></article>
